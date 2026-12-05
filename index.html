@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AOKIRA // QUANT DESK — Quantitative Intelligence for XAUUSD (Simulation Mode)." />
+  <title>AOKIRA // QUANT DESK — XAUUSD Analytics</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Stylesheet & Script -->
+  <link rel="stylesheet" href="style.css" />
+  <!-- Lightweight Charts CDN (v4.2.0 Standalone) -->
+  <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js" defer></script>
+
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- ==================== FASE 1: WELCOME SCREEN ==================== -->
+  <section id="welcome-screen" class="welcome-screen" aria-label="AOKIRA Welcome Screen">
+    <canvas id="welcome-particles" class="welcome-particles" aria-hidden="true"></canvas>
+    <div class="welcome-grid" aria-hidden="true"></div>
+    <div class="welcome-glow" aria-hidden="true"></div>
+    <div class="welcome-scanline" aria-hidden="true"></div>
+
+    <div class="welcome-container">
+      <div class="welcome-card">
+        <!-- Brand Logo -->
+        <div class="welcome-logo" aria-hidden="true">
+          <svg class="logo-mark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="32,4 58,19 58,45 32,60 6,45 6,19" stroke="url(#aokiraGrad)" stroke-width="2" fill="rgba(22, 119, 255, 0.08)" />
+            <polygon points="32,14 48,44 16,44" stroke="#00D4FF" stroke-width="2" fill="rgba(0, 212, 255, 0.12)" />
+            <circle cx="32" cy="34" r="4" fill="#EAF4FF" />
+            <defs>
+              <linearGradient id="aokiraGrad" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#00D4FF" />
+                <stop offset="1" stop-color="#1677FF" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <!-- Titles & Tagline -->
+        <p class="welcome-eyebrow">AOKIRA // QUANT DESK</p>
+        <h1 class="welcome-title">WELCOME TO AOKIRA</h1>
+        <p class="welcome-subtitle">QUANTITATIVE MARKET INTELLIGENCE</p>
+        <div class="welcome-instrument-badge">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>XAUUSD ANALYTICS SYSTEM</span>
+        </div>
+
+        <p class="welcome-tagline">
+          "Precision Beyond The Market." <span>Quantitative Intelligence for XAUUSD.</span>
+        </p>
+
+        <!-- System Telemetry Status -->
+        <div class="welcome-telemetry" role="status" aria-live="polite">
+          <div class="telemetry-row">
+            <span class="telemetry-label">SYSTEM STATUS</span>
+            <span id="status-system" class="telemetry-value is-initializing">INITIALIZING</span>
+          </div>
+          <div class="telemetry-row">
+            <span class="telemetry-label">MARKET DATA</span>
+            <span id="status-market" class="telemetry-value is-sim">SIMULATION MODE</span>
+          </div>
+          <div class="telemetry-row">
+            <span class="telemetry-label">QUANT ENGINE</span>
+            <span id="status-engine" class="telemetry-value is-ready">READY</span>
+          </div>
+        </div>
+
+        <!-- Loading Progress -->
+        <div class="welcome-progress-wrap">
+          <div class="progress-meta">
+            <span id="welcome-progress-label">BOOTING QUANT MODULES...</span>
+            <span id="welcome-progress-text" class="mono">0%</span>
+          </div>
+          <div
+            id="welcome-progress-bar"
+            class="progress-track"
+            role="progressbar"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+          >
+            <div id="welcome-progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <!-- Action Button -->
+        <button id="enter-desk-btn" type="button" class="btn-enter">
+          <span>ENTER QUANT DESK</span>
+          <svg class="btn-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <p class="welcome-footnote">
+          OWNER: AOKIRA / FIRMAN &bull; SIMULATED DATA ENVIRONMENT
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FASE 3+: MAIN DASHBOARD SHELL ==================== -->
+   <!-- ==================== FASE 3: MAIN DASHBOARD SHELL ==================== -->
+  <main id="dashboard-app" class="dashboard-app is-hidden" aria-hidden="true">
+    <!-- TOP HEADER -->
+    <header class="top-header" role="banner">
+      <div class="header-left">
+        <button
+          id="btn-sidebar-toggle"
+          type="button"
+          class="icon-btn mobile-only"
+          aria-label="Toggle Navigation"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <div class="brand-lockup">
+          <div class="brand-mini-logo" aria-hidden="true">A</div>
+          <div>
+            <div class="brand-name">AOKIRA <span class="brand-sep">//</span> QUANT DESK</div>
+            <div class="brand-meta mono">SYSTEM VERSION 1.0 &bull; XAUUSD</div>
+          </div>
+        </div>
+
+        <div class="header-badges">
+          <span class="badge badge-instrument mono">XAUUSD &bull; GOLD/USD</span>
+          <span id="header-market-status" class="badge badge-status mono">
+            <span class="status-dot is-live" aria-hidden="true"></span>
+            MARKET: SIMULATED
+          </span>
+          <span id="header-system-status" class="badge badge-system mono">SYS: ONLINE</span>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="clock-group mono" aria-label="Market Clocks">
+          <div class="clock-item">
+            <span class="clock-label">UTC</span>
+            <span id="clock-utc" class="clock-value">--:--:--</span>
+          </div>
+          <div class="clock-item">
+            <span class="clock-label">WIB</span>
+            <span id="clock-wib" class="clock-value">--:--:--</span>
+          </div>
+        </div>
+
+        <div class="connection-pill mono" title="Simulation Data Feed">
+          <span id="feed-indicator-dot" class="status-dot is-live" aria-hidden="true"></span>
+          <span id="feed-indicator-text">SIM FEED</span>
+        </div>
+
+        <div class="header-actions">
+          <button id="btn-sim-toggle" type="button" class="action-btn mono" title="Pause or Resume Simulation">
+            PAUSE
+          </button>
+          <button id="btn-sim-refresh" type="button" class="icon-btn" title="Refresh Market Data" aria-label="Refresh Market Data">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36" stroke-linecap="round" />
+              <path d="M21 3v6h-6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <button id="btn-sim-reset" type="button" class="icon-btn" title="Reset Simulation" aria-label="Reset Simulation">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M3 3v5h5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <button id="btn-search" type="button" class="icon-btn" title="Search Panels" aria-label="Search Panels">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+            </svg>
+          </button>
+          <button id="btn-notifications" type="button" class="icon-btn" title="Notifications" aria-label="Notifications">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M13.73 21a2 2 0 0 1-3.46 0" stroke-linecap="round" />
+            </svg>
+          </button>
+          <button id="btn-settings" type="button" class="icon-btn" title="Terminal Settings" aria-label="Terminal Settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- SIMULATION NOTICE & TICKER BAR -->
+    <div class="sim-banner" role="region" aria-label="Simulation Notice and Ticker">
+      <div class="sim-warning mono">
+        <span class="sim-tag">DEMO</span>
+        <span>SIMULATED MARKET DATA — NOT LIVE MARKET DATA</span>
+      </div>
+      <div class="ticker-strip mono" aria-hidden="true">
+        <div id="market-ticker-track" class="ticker-track">
+          <span>XAUUSD: <strong id="ticker-xau">--</strong></span>
+          <span>SPREAD: <strong id="ticker-spread">--</strong></span>
+          <span>SESSION: <strong id="ticker-session">--</strong></span>
+          <span>MODE: <strong>INTERNAL QUANT ENGINE</strong></span>
+          <span>OWNER: <strong>AOKIRA / FIRMAN</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- WORKSPACE BODY (SIDEBAR + TERMINAL GRID) -->
+    <div class="workspace-shell">
+      <aside id="dashboard-sidebar" class="dashboard-sidebar" aria-label="Dashboard Navigation">
+        <nav class="sidebar-nav">
+          <p class="nav-section-label mono">TERMINAL MODULES</p>
+          <a href="#panel-market-overview" class="nav-link is-active">Market Overview</a>
+          <a href="#panel-session-monitor" class="nav-link">Session Monitor</a>
+          <a href="#slot-chart-indicators" class="nav-link">Chart &amp; Indicators</a>
+          <a href="#slot-quant-analytics" class="nav-link">Quant Intelligence</a>
+        </nav>
+
+        <div class="sidebar-footer mono">
+          <div class="sidebar-kv">
+            <span>DATA MODE</span>
+            <strong class="text-cyan">SIMULATION</strong>
+          </div>
+          <div class="sidebar-kv">
+            <span>INSTRUMENT</span>
+            <strong>XAUUSD</strong>
+          </div>
+        </div>
+      </aside>
+
+      <div class="terminal-content">
+        <!-- ROW 1: MARKET OVERVIEW + SESSION MONITOR -->
+        <section class="terminal-row-top" aria-label="Core Market Telemetry">
+          <!-- PANEL: MARKET OVERVIEW -->
+          <article id="panel-market-overview" class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">MARKET OVERVIEW <span class="demo-chip mono">DEMO</span></h2>
+                <p class="panel-subtitle">XAUUSD — GOLD / US DOLLAR</p>
+              </div>
+              <button type="button" class="panel-collapse-btn mono" data-target="panel-market-overview" aria-label="Collapse Market Overview">−</button>
+            </div>
+
+            <div class="panel-body">
+              <div class="price-hero">
+                <div class="price-main-wrap">
+                  <span class="price-label mono">CURRENT PRICE (SIM)</span>
+                  <div id="mo-price" class="price-main mono">0000.00</div>
+                </div>
+                <div class="price-delta-wrap mono">
+                  <span id="mo-change" class="delta-badge">+0.00</span>
+                  <span id="mo-change-pct" class="delta-pct">(+0.00%)</span>
+                </div>
+              </div>
+
+              <div class="metrics-grid mono">
+                <div class="metric-cell">
+                  <span class="metric-label">DAILY HIGH</span>
+                  <strong id="mo-high" class="metric-val">--</strong>
+                </div>
+                <div class="metric-cell">
+                  <span class="metric-label">DAILY LOW</span>
+                  <strong id="mo-low" class="metric-val">--</strong>
+                </div>
+                <div class="metric-cell">
+                  <span class="metric-label">OPEN</span>
+                  <strong id="mo-open" class="metric-val">--</strong>
+                </div>
+                <div class="metric-cell">
+                  <span class="metric-label">PREV CLOSE</span>
+                  <strong id="mo-prev-close" class="metric-val">--</strong>
+                </div>
+                <div class="metric-cell">
+                  <span class="metric-label">BID</span>
+                  <strong id="mo-bid" class="metric-val">--</strong>
+                </div>
+                <div class="metric-cell">
+                  <span class="metric-label">ASK</span>
+                  <strong id="mo-ask" class="metric-val">--</strong>
+                </div>
+                <div class="metric-cell">
+                  <span class="metric-label">SPREAD</span>
+                  <strong id="mo-spread" class="metric-val">--</strong>
+                </div>
+                <div class="metric-cell">
+                  <span class="metric-label">SESSION</span>
+                  <strong id="mo-session" class="metric-val text-cyan">--</strong>
+                </div>
+                <div class="metric-cell">
+                  <span class="metric-label">VOLATILITY</span>
+                  <strong id="mo-volatility" class="metric-val">--</strong>
+                </div>
+                <div class="metric-cell">
+                  <span class="metric-label">CONDITION</span>
+                  <strong id="mo-condition" class="metric-val">--</strong>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PANEL: MARKET SESSION MONITOR -->
+          <article id="panel-session-monitor" class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">MARKET SESSION MONITOR</h2>
+                <p class="panel-subtitle">GLOBAL LIQUIDITY WINDOWS (WIB)</p>
+              </div>
+              <span id="session-overlap-status" class="overlap-pill mono">OVERLAP: CHECKING</span>
+            </div>
+
+            <div class="panel-body">
+              <div class="sessions-list mono">
+                <div class="session-item" data-session="sydney">
+                  <div class="session-top">
+                    <span class="session-name">SYDNEY</span>
+                    <span class="session-hours">04:00 – 13:00 WIB</span>
+                    <span id="sess-status-sydney" class="session-badge">CLOSED</span>
+                  </div>
+                  <div class="session-bar"><div id="sess-bar-sydney" class="session-fill"></div></div>
+                </div>
+
+                <div class="session-item" data-session="tokyo">
+                  <div class="session-top">
+                    <span class="session-name">TOKYO</span>
+                    <span class="session-hours">07:00 – 16:00 WIB</span>
+                    <span id="sess-status-tokyo" class="session-badge">CLOSED</span>
+                  </div>
+                  <div class="session-bar"><div id="sess-bar-tokyo" class="session-fill"></div></div>
+                </div>
+
+                <div class="session-item" data-session="london">
+                  <div class="session-top">
+                    <span class="session-name">LONDON</span>
+                    <span class="session-hours">14:00 – 23:00 WIB</span>
+                    <span id="sess-status-london" class="session-badge">CLOSED</span>
+                  </div>
+                  <div class="session-bar"><div id="sess-bar-london" class="session-fill"></div></div>
+                </div>
+
+                <div class="session-item" data-session="newyork">
+                  <div class="session-top">
+                    <span class="session-name">NEW YORK</span>
+                    <span class="session-hours">19:00 – 04:00 WIB</span>
+                    <span id="sess-status-newyork" class="session-badge">CLOSED</span>
+                  </div>
+                  <div class="session-bar"><div id="sess-bar-newyork" class="session-fill"></div></div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- SLOT FASE 5: CHART & TECHNICAL INDICATORS -->
+                <!-- FASE 5: CHART & TECHNICAL INDICATORS -->
+        <section id="slot-chart-indicators" class="terminal-slot" aria-label="Chart and Technical Indicators">
+          <div style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px;">
+            <!-- PANEL: XAUUSD INTERACTIVE CHART -->
+            <article id="panel-chart" class="panel">
+              <div class="panel-header" style="flex-wrap: wrap;">
+                <div>
+                  <h2 class="panel-title">
+                    XAUUSD INTERACTIVE CHART
+                    <span class="demo-chip mono">SIMULATED OHLC</span>
+                  </h2>
+                  <p class="panel-subtitle">Candlestick &bull; Volume &bull; Crosshair &bull; Zoom</p>
+                </div>
+
+                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                  <!-- Timeframe Selector -->
+                  <div id="tf-selector" class="mono" style="display: flex; gap: 4px; flex-wrap: wrap;" role="group" aria-label="Timeframe Selector">
+                    <button type="button" class="action-btn tf-btn" data-tf="M1">M1</button>
+                    <button type="button" class="action-btn tf-btn" data-tf="M5">M5</button>
+                    <button type="button" class="action-btn tf-btn is-active" data-tf="M15" style="background: rgba(22,119,255,0.28); border-color: var(--accent-cyan);">M15</button>
+                    <button type="button" class="action-btn tf-btn" data-tf="M30">M30</button>
+                    <button type="button" class="action-btn tf-btn" data-tf="H1">H1</button>
+                    <button type="button" class="action-btn tf-btn" data-tf="H4">H4</button>
+                    <button type="button" class="action-btn tf-btn" data-tf="D1">D1</button>
+                    <button type="button" class="action-btn tf-btn" data-tf="W1">W1</button>
+                  </div>
+
+                  <!-- Chart Type Selector -->
+                  <div id="chart-type-selector" class="mono" style="display: flex; gap: 4px;" role="group" aria-label="Chart Type Selector">
+                    <button type="button" class="action-btn chart-type-btn is-active" data-type="candlestick" style="background: rgba(22,119,255,0.28); border-color: var(--accent-cyan);">CANDLE</button>
+                    <button type="button" class="action-btn chart-type-btn" data-type="line">LINE</button>
+                    <button type="button" class="action-btn chart-type-btn" data-type="area">AREA</button>
+                  </div>
+
+                  <button id="btn-chart-fullscreen" type="button" class="action-btn mono" title="Toggle Fullscreen Chart">
+                    FULLSCREEN
+                  </button>
+                </div>
+              </div>
+
+              <div class="panel-body">
+                <div id="xau-chart-container" style="width: 100%; height: 420px; position: relative;"></div>
+                <canvas id="xau-chart-fallback" class="is-hidden" style="width: 100%; height: 420px; display: block;"></canvas>
+              </div>
+            </article>
+
+            <!-- PANEL: TECHNICAL INDICATORS -->
+            <article id="panel-indicators" class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">TECHNICAL INDICATORS <span class="demo-chip mono">DERIVED</span></h2>
+                  <p class="panel-subtitle">Real-time math derived from active XAUUSD OHLC dataset</p>
+                </div>
+                <button type="button" class="panel-collapse-btn mono" data-target="panel-indicators" aria-label="Collapse Technical Indicators">−</button>
+              </div>
+
+              <div class="panel-body">
+                <div class="metrics-grid mono" style="grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));">
+                  <div class="metric-cell">
+                    <span class="metric-label">RSI (14)</span>
+                    <strong id="ind-rsi-val" class="metric-val">--</strong>
+                    <div id="ind-rsi-status" style="font-size: 10px; margin-top: 3px; color: var(--text-muted);">--</div>
+                  </div>
+                  <div class="metric-cell">
+                    <span class="metric-label">MACD (12, 26, 9)</span>
+                    <strong id="ind-macd-val" class="metric-val">--</strong>
+                    <div id="ind-macd-status" style="font-size: 10px; margin-top: 3px; color: var(--text-muted);">--</div>
+                  </div>
+                  <div class="metric-cell">
+                    <span class="metric-label">EMA 20</span>
+                    <strong id="ind-ema20-val" class="metric-val">--</strong>
+                    <div id="ind-ema20-status" style="font-size: 10px; margin-top: 3px; color: var(--text-muted);">--</div>
+                  </div>
+                  <div class="metric-cell">
+                    <span class="metric-label">EMA 50</span>
+                    <strong id="ind-ema50-val" class="metric-val">--</strong>
+                    <div id="ind-ema50-status" style="font-size: 10px; margin-top: 3px; color: var(--text-muted);">--</div>
+                  </div>
+                  <div class="metric-cell">
+                    <span class="metric-label">EMA 200</span>
+                    <strong id="ind-ema200-val" class="metric-val">--</strong>
+                    <div id="ind-ema200-status" style="font-size: 10px; margin-top: 3px; color: var(--text-muted);">--</div>
+                  </div>
+                  <div class="metric-cell">
+                    <span class="metric-label">ATR (14)</span>
+                    <strong id="ind-atr-val" class="metric-val">--</strong>
+                    <div id="ind-atr-status" style="font-size: 10px; margin-top: 3px; color: var(--text-muted);">--</div>
+                  </div>
+                  <div class="metric-cell">
+                    <span class="metric-label">BOLLINGER (20, 2)</span>
+                    <strong id="ind-bb-val" class="metric-val">--</strong>
+                    <div id="ind-bb-status" style="font-size: 10px; margin-top: 3px; color: var(--text-muted);">--</div>
+                  </div>
+                  <div class="metric-cell">
+                    <span class="metric-label">ADX (14)</span>
+                    <strong id="ind-adx-val" class="metric-val">--</strong>
+                    <div id="ind-adx-status" style="font-size: 10px; margin-top: 3px; color: var(--text-muted);">--</div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+
+        <!-- SLOT FASE 6: QUANT ANALYTICS & RISK PANELS -->
+        <!-- FASE 6: QUANT ANALYTICS, SIGNAL, RISK & AI VISUALIZATION -->
+        <section id="slot-quant-analytics" class="terminal-slot" aria-label="Quant Analytics Panels">
+          <!-- GRID ROW A: AI INTELLIGENCE + SIGNAL ENGINE + RISK ANALYTICS -->
+          <div class="quant-grid-3">
+            <!-- AOKIRA MARKET INTELLIGENCE -->
+            <article id="panel-ai-intelligence" class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">AOKIRA MARKET INTELLIGENCE <span class="demo-chip mono">SIM</span></h2>
+                  <p class="panel-subtitle">Quantitative Regime &amp; Confidence Scoring</p>
+                </div>
+                <button type="button" class="panel-collapse-btn mono" data-target="panel-ai-intelligence" aria-label="Collapse AI Intelligence">−</button>
+              </div>
+              <div class="panel-body">
+                <div class="kv-list mono">
+                  <div class="kv-row"><span>MARKET BIAS</span><strong id="ai-bias" class="text-cyan">--</strong></div>
+                  <div class="kv-row"><span>TREND DIRECTION</span><strong id="ai-trend">--</strong></div>
+                  <div class="kv-row"><span>MOMENTUM</span><strong id="ai-momentum">--</strong></div>
+                  <div class="kv-row"><span>VOLATILITY</span><strong id="ai-volatility">--</strong></div>
+                  <div class="kv-row"><span>STRUCTURE</span><strong id="ai-structure">--</strong></div>
+                  <div class="kv-row"><span>LIQUIDITY</span><strong id="ai-liquidity">--</strong></div>
+                  <div class="kv-row"><span>TREND STRENGTH</span><strong id="ai-strength">--</strong></div>
+                  <div class="kv-row"><span>MARKET REGIME</span><strong id="ai-regime">--</strong></div>
+                </div>
+
+                <div class="confidence-wrap mono">
+                  <div class="progress-meta">
+                    <span>CONFIDENCE SCORE (SIMULATED)</span>
+                    <strong id="ai-confidence">0%</strong>
+                  </div>
+                  <div class="progress-track">
+                    <div id="ai-confidence-bar" class="progress-fill"></div>
+                  </div>
+                  <p class="panel-disclaimer">Simulasi analitik, bukan jaminan atau prediksi akurat pergerakan pasar.</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- AOKIRA SIGNAL ENGINE -->
+            <article id="panel-signal-engine" class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">AOKIRA SIGNAL ENGINE <span class="demo-chip mono">EDU</span></h2>
+                  <p class="panel-subtitle">Simulated Educational Reference Levels</p>
+                </div>
+                <span id="sig-status" class="overlap-pill mono">WAITING</span>
+              </div>
+              <div class="panel-body">
+                <div class="kv-list mono">
+                  <div class="kv-row"><span>SIGNAL DIRECTION</span><strong id="sig-direction">--</strong></div>
+                  <div class="kv-row"><span>SIGNAL STRENGTH</span><strong id="sig-strength">--</strong></div>
+                  <div class="kv-row"><span>ENTRY REFERENCE</span><strong id="sig-entry">--</strong></div>
+                  <div class="kv-row"><span>STOP LOSS REF</span><strong id="sig-sl" class="text-down">--</strong></div>
+                  <div class="kv-row"><span>TAKE PROFIT REF</span><strong id="sig-tp" class="text-up">--</strong></div>
+                  <div class="kv-row"><span>RISK / REWARD</span><strong id="sig-rr" class="text-cyan">--</strong></div>
+                  <div class="kv-row"><span>SIGNAL CONFIDENCE</span><strong id="sig-conf">--</strong></div>
+                </div>
+                <p class="panel-disclaimer mono">Hanya simulasi &amp; edukasi, bukan rekomendasi finansial personal.</p>
+              </div>
+            </article>
+
+            <!-- RISK ANALYTICS -->
+            <article id="panel-risk-analytics" class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">RISK ANALYTICS <span class="demo-chip mono">SIMULATOR</span></h2>
+                  <p class="panel-subtitle">Position Size &amp; R:R Calculator (USD / Lots)</p>
+                </div>
+                <button type="button" class="panel-collapse-btn mono" data-target="panel-risk-analytics" aria-label="Collapse Risk Analytics">−</button>
+              </div>
+              <div class="panel-body">
+                <form id="risk-calc-form" class="risk-form mono" onsubmit="return false;">
+                  <label class="risk-field">
+                    <span>SIM BALANCE (USD)</span>
+                    <input id="risk-balance" type="number" min="100" step="100" value="10000" />
+                  </label>
+                  <label class="risk-field">
+                    <span>RISK (%)</span>
+                    <input id="risk-pct" type="number" min="0.1" max="20" step="0.1" value="1.0" />
+                  </label>
+                  <label class="risk-field">
+                    <span>ENTRY (USD/OZ)</span>
+                    <input id="risk-entry" type="number" min="100" step="0.1" value="2650.0" />
+                  </label>
+                  <label class="risk-field">
+                    <span>STOP LOSS</span>
+                    <input id="risk-sl" type="number" min="100" step="0.1" value="2642.0" />
+                  </label>
+                  <label class="risk-field">
+                    <span>TAKE PROFIT</span>
+                    <input id="risk-tp" type="number" min="100" step="0.1" value="2666.0" />
+                  </label>
+                </form>
+
+                <div class="metrics-grid mono" style="grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 10px;">
+                  <div class="metric-cell"><span class="metric-label">POSITION SIZE</span><strong id="risk-lots" class="metric-val text-cyan">0.12 Lots</strong></div>
+                  <div class="metric-cell"><span class="metric-label">RISK / REWARD</span><strong id="risk-rr" class="metric-val">1 : 2.00</strong></div>
+                  <div class="metric-cell"><span class="metric-label">RISK AMOUNT</span><strong id="risk-amount" class="metric-val text-down">$100.00</strong></div>
+                  <div class="metric-cell"><span class="metric-label">POTENTIAL REWARD</span><strong id="risk-reward" class="metric-val text-up">$200.00</strong></div>
+                  <div class="metric-cell"><span class="metric-label">SIM EQUITY / DD</span><strong id="risk-equity" class="metric-val">$10,000 / 1.4%</strong></div>
+                  <div class="metric-cell"><span class="metric-label">SIM EXPOSURE</span><strong id="risk-exposure" class="metric-val">1.0%</strong></div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- GRID ROW B: MARKET STRUCTURE + LIQUIDITY HEATMAP + SUPPLY/DEMAND -->
+          <div class="quant-grid-3">
+            <!-- MARKET STRUCTURE ANALYZER -->
+            <article id="panel-market-structure" class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">MARKET STRUCTURE</h2>
+                  <p class="panel-subtitle">HH / HL / LH / LL &bull; BOS &bull; CHOCH</p>
+                </div>
+              </div>
+              <div class="panel-body">
+                <div class="metrics-grid mono" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+                  <div class="metric-cell"><span class="metric-label">HIGHER HIGH (HH)</span><strong id="ms-hh" class="metric-val">--</strong></div>
+                  <div class="metric-cell"><span class="metric-label">HIGHER LOW (HL)</span><strong id="ms-hl" class="metric-val">--</strong></div>
+                  <div class="metric-cell"><span class="metric-label">LOWER HIGH (LH)</span><strong id="ms-lh" class="metric-val">--</strong></div>
+                  <div class="metric-cell"><span class="metric-label">LOWER LOW (LL)</span><strong id="ms-ll" class="metric-val">--</strong></div>
+                  <div class="metric-cell"><span class="metric-label">BOS STATUS</span><strong id="ms-bos" class="metric-val text-cyan">--</strong></div>
+                  <div class="metric-cell"><span class="metric-label">CHOCH STATUS</span><strong id="ms-choch" class="metric-val">--</strong></div>
+                  <div class="metric-cell"><span class="metric-label">RESISTANCE</span><strong id="ms-resistance" class="metric-val text-down">--</strong></div>
+                  <div class="metric-cell"><span class="metric-label">SUPPORT</span><strong id="ms-support" class="metric-val text-up">--</strong></div>
+                  <div class="metric-cell"><span class="metric-label">SWING HIGH</span><strong id="ms-swing-high" class="metric-val">--</strong></div>
+                  <div class="metric-cell"><span class="metric-label">SWING LOW</span><strong id="ms-swing-low" class="metric-val">--</strong></div>
+                </div>
+              </div>
+            </article>
+
+            <!-- LIQUIDITY ANALYZER -->
+            <article id="panel-liquidity" class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">LIQUIDITY ANALYZER</h2>
+                  <p class="panel-subtitle">BSL / SSL Pools &amp; Blue Density Heatmap</p>
+                </div>
+              </div>
+              <div class="panel-body">
+                <div class="kv-list mono">
+                  <div class="kv-row"><span>BUY SIDE LIQUIDITY (BSL)</span><strong id="liq-bsl" class="text-up">--</strong></div>
+                  <div class="kv-row"><span>SELL SIDE LIQUIDITY (SSL)</span><strong id="liq-ssl" class="text-down">--</strong></div>
+                  <div class="kv-row"><span>EQUAL HIGHS / LOWS</span><strong id="liq-eq">--</strong></div>
+                  <div class="kv-row"><span>LIQUIDITY SWEEP</span><strong id="liq-sweep" class="text-cyan">--</strong></div>
+                  <div class="kv-row"><span>LIQUIDITY DENSITY</span><strong id="liq-density">--</strong></div>
+                </div>
+                <p class="metric-label mono" style="margin-top: 12px; margin-bottom: 6px;">LIQUIDITY HEATMAP INTENSITY</p>
+                <div id="liquidity-heatmap" class="liquidity-heatmap" aria-label="Liquidity Density Heatmap"></div>
+              </div>
+            </article>
+
+            <!-- SUPPLY & DEMAND + VOLATILITY ANALYZER -->
+            <div style="display: grid; gap: 16px;">
+              <article id="panel-supply-demand" class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h2 class="panel-title">SUPPLY &amp; DEMAND ZONES</h2>
+                    <p class="panel-subtitle">Order Block &bull; FVG &bull; Premium / Discount</p>
+                  </div>
+                </div>
+                <div class="panel-body">
+                  <div class="zone-list mono">
+                    <div class="zone-pill is-supply"><span>SUPPLY ZONE</span><strong id="sd-supply">--</strong></div>
+                    <div class="zone-pill is-demand"><span>DEMAND ZONE</span><strong id="sd-demand">--</strong></div>
+                    <div class="zone-pill"><span>ORDER BLOCK</span><strong id="sd-ob">--</strong></div>
+                    <div class="zone-pill"><span>FAIR VALUE GAP</span><strong id="sd-fvg">--</strong></div>
+                    <div class="zone-pill"><span>PREMIUM / DISCOUNT</span><strong id="sd-zone-bias">--</strong></div>
+                  </div>
+                </div>
+              </article>
+
+              <article id="panel-volatility" class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h2 class="panel-title">VOLATILITY ANALYZER</h2>
+                    <p class="panel-subtitle">ATR &bull; Regime &bull; Expansion / Contraction</p>
+                  </div>
+                  <span id="vol-state" class="overlap-pill mono">EXPANSION</span>
+                </div>
+                <div class="panel-body">
+                  <div class="kv-list mono" style="margin-bottom: 8px;">
+                    <div class="kv-row"><span>VOLATILITY REGIME</span><strong id="vol-regime">--</strong></div>
+                    <div class="kv-row"><span>ATR / HIST VOL</span><strong id="vol-atr-hist">--</strong></div>
+                  </div>
+                  <div class="progress-track" style="margin-bottom: 8px;">
+                    <div id="vol-meter-fill" class="progress-fill"></div>
+                  </div>
+                  <canvas id="vol-sparkline" class="mini-canvas" height="54"></canvas>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- GRID ROW C: MULTI-TIMEFRAME + ECONOMIC EVENTS -->
+          <div class="quant-grid-2">
+            <!-- MULTI-TIMEFRAME ANALYSIS -->
+            <article id="panel-mtf" class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">MULTI-TIMEFRAME ANALYSIS</h2>
+                  <p class="panel-subtitle">Derived Cross-Timeframe Matrix</p>
+                </div>
+              </div>
+              <div class="panel-body">
+                <div class="table-scroll">
+                  <table class="quant-table mono">
+                    <thead>
+                      <tr>
+                        <th>TIMEFRAME</th>
+                        <th>TREND</th>
+                        <th>MOMENTUM</th>
+                        <th>BIAS</th>
+                      </tr>
+                    </thead>
+                    <tbody id="mtf-table-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </article>
+
+            <!-- ECONOMIC EVENT MONITOR -->
+            <article id="panel-economic-events" class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">ECONOMIC EVENT MONITOR <span class="demo-chip mono">SIMULATED</span></h2>
+                  <p class="panel-subtitle">USD &amp; Gold Macro Calendar (Simulated Schedule)</p>
+                </div>
+              </div>
+              <div class="panel-body">
+                <div class="table-scroll">
+                  <table class="quant-table mono">
+                    <thead>
+                      <tr>
+                        <th>EVENT</th>
+                        <th>CCY</th>
+                        <th>IMPACT</th>
+                        <th>TIME (WIB)</th>
+                        <th>PREV / FCST / ACT</th>
+                      </tr>
+                    </thead>
+                    <tbody id="econ-table-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- GRID ROW D: PERFORMANCE ANALYTICS + DECISION TRACE + AI QUANT VISUALIZATION -->
+          <div class="quant-grid-3">
+            <!-- PERFORMANCE ANALYTICS -->
+            <article id="panel-performance" class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">PERFORMANCE ANALYTICS <span class="demo-chip mono">SIMULATED</span></h2>
+                  <p class="panel-subtitle">Backtest / Simulation Equity Curve</p>
+                </div>
+              </div>
+              <div class="panel-body">
+                <div class="metrics-grid mono" style="grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 10px;">
+                  <div class="metric-cell"><span class="metric-label">TRADES</span><strong id="perf-total" class="metric-val">48</strong></div>
+                  <div class="metric-cell"><span class="metric-label">WIN RATE</span><strong id="perf-winrate" class="metric-val text-up">62.5%</strong></div>
+                  <div class="metric-cell"><span class="metric-label">PROFIT FACTOR</span><strong id="perf-pf" class="metric-val text-cyan">1.94</strong></div>
+                  <div class="metric-cell"><span class="metric-label">AVG R:R</span><strong id="perf-rr" class="metric-val">1 : 2.1</strong></div>
+                  <div class="metric-cell"><span class="metric-label">MAX DD</span><strong id="perf-dd" class="metric-val text-down">-4.2%</strong></div>
+                  <div class="metric-cell"><span class="metric-label">SIM P/L</span><strong id="perf-pnl" class="metric-val text-up">+$2,480</strong></div>
+                </div>
+                <canvas id="equity-curve-canvas" class="mini-canvas" height="120"></canvas>
+              </div>
+            </article>
+
+            <!-- DECISION TRACE -->
+            <article id="panel-decision-trace" class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">DECISION TRACE</h2>
+                  <p class="panel-subtitle">Real-time Quant Engine Execution Log</p>
+                </div>
+              </div>
+              <div class="panel-body">
+                <ul id="decision-trace-log" class="trace-log mono" aria-live="polite"></ul>
+              </div>
+            </article>
+
+            <!-- AI QUANT VISUALIZATION -->
+            <article id="panel-ai-canvas" class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">AI QUANT NEURAL CORE</h2>
+                  <p class="panel-subtitle">Orbital Data Flow &amp; Radial Network</p>
+                </div>
+              </div>
+              <div class="panel-body">
+                <canvas id="ai-quant-canvas" class="ai-canvas" height="220"></canvas>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- MODALS & DRAWERS (FASE 8) -->
+        <div id="modal-search" class="terminal-modal is-hidden" role="dialog" aria-modal="true" aria-label="Search Panels">
+          <div class="modal-box">
+            <div class="modal-head">
+              <h3 class="panel-title">QUICK PANEL SEARCH</h3>
+              <button type="button" class="action-btn mono modal-close-btn" data-close="modal-search">ESC</button>
+            </div>
+            <input id="panel-search-input" class="search-input mono" type="search" placeholder="Cari panel (e.g. RSI, Risk, Liquidity, Chart)..." />
+            <ul id="panel-search-results" class="search-results mono"></ul>
+          </div>
+        </div>
+
+        <div id="modal-settings" class="terminal-modal is-hidden" role="dialog" aria-modal="true" aria-label="Terminal Settings">
+          <div class="modal-box">
+            <div class="modal-head">
+              <h3 class="panel-title">TERMINAL SETTINGS</h3>
+              <button type="button" class="action-btn mono modal-close-btn" data-close="modal-settings">CLOSE</button>
+            </div>
+            <div class="settings-list mono">
+              <label class="setting-row">
+                <span>ENABLE CANVAS ANIMATIONS</span>
+                <input id="setting-animations" type="checkbox" checked />
+              </label>
+              <label class="setting-row">
+                <span>THEME ACCENT</span>
+                <select id="setting-theme">
+                  <option value="cyan">NEON CYAN (DEFAULT)</option>
+                  <option value="electric">ELECTRIC BLUE</option>
+                  <option value="ice">ICE BLUE</option>
+                </select>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <aside id="drawer-notifications" class="notif-drawer is-hidden" aria-label="System Notifications">
+          <div class="modal-head">
+            <h3 class="panel-title">SYSTEM NOTIFICATIONS</h3>
+            <button type="button" class="action-btn mono modal-close-btn" data-close="drawer-notifications">CLOSE</button>
+          </div>
+          <ul id="notification-list" class="trace-log mono"></ul>
+        </aside>
+        <aside id="drawer-notifications" class="notif-drawer is-hidden" aria-label="System Notifications">
+          <div class="modal-head">
+            <h3 class="panel-title">SYSTEM NOTIFICATIONS</h3>
+            <button type="button" class="action-btn mono modal-close-btn" data-close="drawer-notifications">CLOSE</button>
+          </div>
+          <ul id="notification-list" class="trace-log mono"></ul>
+        </aside>
+      </div> <!-- penutup .terminal-content -->
+    </div> <!-- penutup .workspace-shell -->
+  </main> <!-- penutup #dashboard-app -->
+</body>
+</html>
